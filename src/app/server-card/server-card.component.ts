@@ -6,11 +6,12 @@ import { ApiGameServersModel } from '../api-model/api-gameservers/api-gameserver
 
 @Component({
   selector: 'app-server-card',
+  standalone: false,
   templateUrl: './server-card.component.html',
   styleUrls: ['./server-card.component.css']
 })
 export class ServerCardComponent implements OnInit {
-  apiGameServersModels$: ApiGameServersModel;
+  apiGameServersModels$: ApiGameServersModel[] = [];
 
   constructor(private apiGameServerService: ApiGameServersService) { }
 

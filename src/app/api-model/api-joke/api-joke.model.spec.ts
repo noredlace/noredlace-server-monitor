@@ -1,7 +1,7 @@
-import { ApiJoke } from './api-joke.model';
+import { ApiJokeModel } from './api-joke.model';
 
-describe('ApiJoke', () => {
+describe('ApiJokeModel', () => {
   it('should create an instance', () => {
-    expect(new ApiJoke()).toBeTruthy();
+    expect(new ApiJokeModel()).toBeTruthy();
   });
 });

@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './header/header.component';
@@ -9,7 +9,6 @@ import { ServerCardComponent } from './server-card/server-card.component';
 import { AboutComponent } from './routing/about/about.component';
 
 import { AppRoutingModule } from './app-routing.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatCardModule } from '@angular/material/card';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatMenuModule } from '@angular/material/menu';
@@ -29,9 +28,7 @@ import { ApiGameServersService } from './api-service/api-gameservers/api-gameser
   ],
   imports: [
     BrowserModule,
-    HttpClientModule,
     AppRoutingModule,
-    BrowserAnimationsModule,
     FormsModule,
     MatCardModule,
     MatToolbarModule,
@@ -39,7 +36,7 @@ import { ApiGameServersService } from './api-service/api-gameservers/api-gameser
     MatButtonModule,
     MatIconModule
   ],
-  providers: [ApiJokeService, ApiGameServersService],
+  providers: [provideHttpClient(), ApiJokeService, ApiGameServersService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

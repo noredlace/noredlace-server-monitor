@@ -1,13 +1,17 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
-import { ApiGameServerService } from './api-gameservers.service';
+import { ApiGameServersService } from './api-gameservers.service';
 
-describe('ApiGameServerService', () => {
-  let service: ApiGameServerService;
+describe('ApiGameServersService', () => {
+  let service: ApiGameServersService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(ApiGameServerService);
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    });
+    service = TestBed.inject(ApiGameServersService);
   });
 
   it('should be created', () => {

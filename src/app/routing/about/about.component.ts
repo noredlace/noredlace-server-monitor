@@ -4,6 +4,7 @@ import { ApiJokeService } from '../../api-service/api-joke/api-joke.service';
 
 @Component({
   selector: 'app-about',
+  standalone: false,
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css']
 })

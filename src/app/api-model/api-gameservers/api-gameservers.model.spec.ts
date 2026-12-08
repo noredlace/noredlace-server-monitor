@@ -1,7 +1,7 @@
-import { ApiGameServers } from './api-gameservers.model';
+import { ApiGameServersModel } from './api-gameservers.model';
 
-describe('ApiGameServers', () => {
+describe('ApiGameServersModel', () => {
   it('should create an instance', () => {
-    expect(new ApiGameServers()).toBeTruthy();
+    expect(new ApiGameServersModel()).toBeTruthy();
   });
 });

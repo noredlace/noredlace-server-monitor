@@ -1,33 +1,28 @@
 <div class="cardList">
-  <li *ngFor="let gameServerModel of apiGameServersModels$; let i = index">
+  @for (gameServerModel of apiGameServersModels$; track $index) {
+  <li>
     <mat-card class="game-server-card">
       <mat-card-header>
         <div mat-card-avatar class="example-header-image"></div>
         <mat-card-title>
-          <div class="online-mat-card-title" *ngIf="gameServerModel.IsOnline">
+          @if (gameServerModel.IsOnline) {
+          <div class="online-mat-card-title">
             {{ gameServerModel.Name }}
           </div>
-          <div class="offline-mat-card-title" *ngIf="!gameServerModel.IsOnline">
+          } @else {
+          <div class="offline-mat-card-title">
             {{ gameServerModel.Name }}
           </div>
+          }
         </mat-card-title>
         <mat-card-subtitle>
-          <div class="online-mat-card-subtitle" *ngIf="gameServerModel.IsOnline">
-          <div *ngIf="gameServerModel.Port != 'N/A'">
-            {{ gameServerModel.Address }}:{{ gameServerModel.Port }}
+          <div [class]="gameServerModel.IsOnline ? 'online-mat-card-subtitle' : 'offline-mat-card-subtitle'">
+            @if (gameServerModel.Port != 'N/A') {
+            <div>{{ gameServerModel.Address }}:{{ gameServerModel.Port }}</div>
+            } @else {
+            <div>{{ gameServerModel.Address }}</div>
+            }
           </div>
-          <div *ngIf="gameServerModel.Port == 'N/A'">
-            {{ gameServerModel.Address }}
-          </div>
-        </div>
-        <div class="offline-mat-card-subtitle" *ngIf="!gameServerModel.IsOnline">
-          <div *ngIf="gameServerModel.Port != 'N/A'">
-            {{ gameServerModel.Address }}:{{ gameServerModel.Port }}
-          </div>
-          <div *ngIf="gameServerModel.Port == 'N/A'">
-            {{ gameServerModel.Address }}
-          </div>
-        </div>
         </mat-card-subtitle>
       </mat-card-header>
       <img
@@ -36,27 +31,17 @@
         alt="{{ gameServerModel.Game }}_Photo"
       />
       <mat-card-content>
-        <p class="online-card-subtitle" *ngIf="gameServerModel.IsOnline">
-          {{ gameServerModel.Description }}
-        </p>
-        <p class="offline-card-subtitle" *ngIf="!gameServerModel.IsOnline">
-          {{ gameServerModel.Description }}
-        </p>
-
-        <p class="online-card-subtitle" *ngIf="gameServerModel.IsOnline">
-          Server Status: Online
-        </p>
-        <p class="offline-card-subtitle" *ngIf="!gameServerModel.IsOnline">
-          Server Status: Offine
-        </p>
-
-        <p class="online-card-subtitle" *ngIf="gameServerModel.IsOnline">
-          Version: {{ gameServerModel.Version }}
-        </p>
-        <p class="offline-card-subtitle" *ngIf="!gameServerModel.IsOnline">
-          Version: {{ gameServerModel.Version }}
-        </p>
+        @if (gameServerModel.IsOnline) {
+        <p class="online-card-subtitle">{{ gameServerModel.Description }}</p>
+        <p class="online-card-subtitle">Server Status: Online</p>
+        <p class="online-card-subtitle">Version: {{ gameServerModel.Version }}</p>
+        } @else {
+        <p class="offline-card-subtitle">{{ gameServerModel.Description }}</p>
+        <p class="offline-card-subtitle">Server Status: Offline</p>
+        <p class="offline-card-subtitle">Version: {{ gameServerModel.Version }}</p>
+        }
       </mat-card-content>
     </mat-card>
   </li>
+  }
 </div>

@@ -1,13 +1,12 @@
-# Stage 1
-FROM node:latest as node
+# Stage 1: build the Angular app
+FROM node:24-alpine AS build
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm install
 RUN npm run build
 
 
-# Stage 2
+# Stage 2: serve the static bundle
 FROM nginx:alpine
-COPY --from=node /app/dist/noredlace-server-monitor /usr/share/nginx/html
-
-
+COPY --from=build /app/dist/noredlace-server-monitor/browser /usr/share/nginx/html

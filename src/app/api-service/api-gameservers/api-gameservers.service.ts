@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs/internal/Observable';
+import { Observable } from 'rxjs';
 import { ApiGameServersModel } from '../../api-model/api-gameservers/api-gameservers.model';
 
 @Injectable({
